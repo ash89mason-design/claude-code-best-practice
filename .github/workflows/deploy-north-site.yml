@@ -1,6 +1,9 @@
 name: Deploy North Contracting site to Netlify
 
 on:
+  push:
+    branches:
+      - claude/north-contracting-portfolio-2dwq7h
   workflow_dispatch:
     inputs:
       site_id:
@@ -18,7 +21,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Resolve deploy parameters
+        id: params
+        run: |
+          if [ -n "${{ inputs.site_id }}" ]; then
+            echo "site_id=${{ inputs.site_id }}" >> "$GITHUB_OUTPUT"
+            echo "proxy_path=${{ inputs.proxy_path }}" >> "$GITHUB_OUTPUT"
+          elif [ -f .github/netlify-deploy-config.json ]; then
+            echo "site_id=$(jq -r .site_id .github/netlify-deploy-config.json)" >> "$GITHUB_OUTPUT"
+            echo "proxy_path=$(jq -r .proxy_path .github/netlify-deploy-config.json)" >> "$GITHUB_OUTPUT"
+          else
+            echo "No deploy parameters available; skipping." && exit 78
+          fi
       - name: Deploy site/ to Netlify
+        if: steps.params.outputs.proxy_path != ''
         working-directory: site
         run: |
-          npx -y @netlify/mcp@latest --site-id "${{ inputs.site_id }}" --proxy-path "${{ inputs.proxy_path }}"
+          npx -y @netlify/mcp@latest --site-id "${{ steps.params.outputs.site_id }}" --proxy-path "${{ steps.params.outputs.proxy_path }}"
