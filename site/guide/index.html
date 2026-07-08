@@ -123,8 +123,10 @@
             site in a headless Chromium (Playwright), screenshotted every section at desktop and
             mobile widths, read the console, and fixed what the screenshots exposed: contrast
             failures, spacing rhythm, dead zones, type that didn't sing. Three full passes minimum.</li>
-          <li><strong>Deploy</strong> — pushed to Netlify via the Netlify MCP integration; headers
-            and caching configured in <code>netlify.toml</code>.</li>
+          <li><strong>Deploy</strong> — the Netlify MCP integration created the project and minted a
+            short-lived deploy URL; the sandbox's network policy blocked direct upload, so the agent
+            routed the deploy through a GitHub Actions job it wrote on the fly. Headers and caching
+            live in <code>netlify.toml</code>. Constraints are part of the demo.</li>
         </ol>
         <p>Variations that work just as well when you have the keys wired up: generate key art with
         an image model (e.g. GPT Image) and animate it with video models (Kling et al. via
