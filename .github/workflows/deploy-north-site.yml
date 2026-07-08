@@ -1,0 +1,24 @@
+name: Deploy North Contracting site to Netlify
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_id:
+        description: Netlify site ID
+        required: true
+      proxy_path:
+        description: Short-lived Netlify MCP deploy proxy URL
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy site/ to Netlify
+        working-directory: site
+        run: |
+          npx -y @netlify/mcp@latest --site-id "${{ inputs.site_id }}" --proxy-path "${{ inputs.proxy_path }}"
