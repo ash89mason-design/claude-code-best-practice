@@ -31,7 +31,9 @@ jobs:
             echo "site_id=$(jq -r .site_id .github/netlify-deploy-config.json)" >> "$GITHUB_OUTPUT"
             echo "proxy_path=$(jq -r .proxy_path .github/netlify-deploy-config.json)" >> "$GITHUB_OUTPUT"
           else
-            echo "No deploy parameters available; skipping." && exit 78
+            echo "No deploy parameters available; skipping deploy."
+            echo "site_id=" >> "$GITHUB_OUTPUT"
+            echo "proxy_path=" >> "$GITHUB_OUTPUT"
           fi
       - name: Deploy site/ to Netlify
         if: steps.params.outputs.proxy_path != ''
