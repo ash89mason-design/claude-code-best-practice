@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How This Site Was Built — North Contracting Group</title>
+  <meta name="description" content="A build log: how the North Contracting Group site was designed, coded, iterated and deployed by Claude — procedural WebGL, variable typography, zero frameworks.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/guide.css">
+</head>
+<body data-page="guide">
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot" id="cursor-dot"></div>
+    <div class="cursor__ring" id="cursor-ring"><span class="cursor__label" id="cursor-label"></span></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="/" aria-label="North Contracting Group — home">
+      <svg class="nav__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M8 32 V8 l24 24 V8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/>
+      </svg>
+      <span class="nav__name">North<em>&nbsp;Contracting</em></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/#services" data-magnetic>Services</a>
+      <a href="/#process" data-magnetic>Process</a>
+      <a href="/#coast" data-magnetic>Coverage</a>
+      <a href="/guide/" data-magnetic aria-current="page">Guide</a>
+    </nav>
+    <a class="nav__cta mono" href="/#contact" data-magnetic>BACK TO SITE ↗</a>
+  </header>
+
+  <main class="guide">
+    <header class="guide__hero">
+      <div class="wrap">
+        <p class="kicker mono" data-reveal>— BUILD LOG · CLAUDE × NORTH CONTRACTING GROUP</p>
+        <h1 class="guide__title">
+          <span data-split>How this site</span>
+          <span class="guide__em" data-split>was made.</span>
+        </h1>
+        <p class="guide__lede" data-reveal>Every pixel on the home page is computed, not photographed —
+          shaders, generative SVG and variable type, written end-to-end by an AI agent and deployed
+          to Netlify. This page is the recipe, so you can do the same.</p>
+      </div>
+    </header>
+
+    <div class="wrap guide__body">
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">01</span>The brief</h2>
+        <p>One prompt, full autonomy: build a website for a real-world trade business — plumbing and gas
+        in Lancelin, Western Australia — that demonstrates extreme web design capability. 3D, motion,
+        colour, typography. Then iterate three times, deploy, and document the process on
+        a <code>/guide</code> route. What you're reading is that route.</p>
+      </section>
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">02</span>Creative direction</h2>
+        <p>Lancelin sits between white dunes and the Indian Ocean, and the trade itself supplies the
+        palette: <strong>abyssal navy</strong> for deep water, <strong>molten copper</strong> for
+        pipework, <strong>bone sand</strong> for the dunes, and a <strong>gas-flame cyan</strong> as
+        the single electric accent. The typographic voice pairs
+        <em>Fraunces</em> — a variable serif whose <code>SOFT</code> and <code>WONK</code> axes give
+        it an old-soul, hand-set warmth — with the engineered neutrality of <em>Space Grotesk</em>
+        and <em>Space Mono</em> for data. Luxury-studio aesthetics applied to a trade business:
+        that contrast is the whole idea.</p>
+        <ul class="swatches" aria-label="Colour palette">
+          <li style="--c:#05090f"><span class="mono">#05090F ABYSS</span></li>
+          <li style="--c:#0a121d"><span class="mono">#0A121D INK</span></li>
+          <li style="--c:#c97c3f"><span class="mono">#C97C3F COPPER</span></li>
+          <li style="--c:#f0a868"><span class="mono">#F0A868 COPPER-HI</span></li>
+          <li style="--c:#efe7d8"><span class="mono">#EFE7D8 BONE</span></li>
+          <li style="--c:#5fd4ff"><span class="mono">#5FD4FF FLAME</span></li>
+        </ul>
+      </section>
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">03</span>Everything is procedural</h2>
+        <p>No stock photos, no image files at all. Each visual is generated at runtime:</p>
+        <ul class="glist">
+          <li><strong>Hero liquid</strong> — a GLSL fragment shader running domain-warped fractal
+            Brownian motion (fBm warping fBm warping fBm), graded through the copper/abyss palette.
+            The cursor stirs the field via a distance-falloff uniform.</li>
+          <li><strong>Copper knot</strong> — a Three.js torus knot with a hand-written analytic metal
+            shader: two orbiting key lights, a fresnel rim tinted toward gas-flame cyan, no
+            environment map needed.</li>
+          <li><strong>Blue flame</strong> — a 2D canvas particle system in additive blend mode; ~90
+            radial-gradient sparks, mostly flame-blue with rare copper embers.</li>
+          <li><strong>Dune contours</strong> — nine layered sine-composite SVG paths behind the
+            manifesto, drifting at different parallax rates on scroll.</li>
+          <li><strong>Coast map</strong> — the Turquoise Coast drawn as a generative SVG coastline
+            with plotted towns and a pulsing HQ marker at Lancelin.</li>
+        </ul>
+        <p>The result: the entire site — including a 3D engine — ships in about one megabyte,
+        most of which is fonts and Three.js.</p>
+      </section>
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">04</span>The motion system</h2>
+        <p>All motion is hand-rolled vanilla JavaScript — no GSAP, no scroll-hijacking. The primitives:
+        masked line reveals and scroll-lit word-by-word headings (an <code>IntersectionObserver</code>
+        plus split spans), magnetic buttons, a two-part lerped cursor with contextual labels,
+        3D-tilting service cards with a cursor-tracking copper spotlight, an SVG pipe that fills with
+        a copper gradient as you scroll the process section (<code>stroke-dashoffset</code> driven by
+        scroll progress), eased stat counters, and a film-grain overlay. Everything respects
+        <code>prefers-reduced-motion</code> — the shader renders a single still frame instead.</p>
+      </section>
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">05</span>The workflow</h2>
+        <ol class="glist glist--ol">
+          <li><strong>Scaffold</strong> — plain HTML/CSS/JS. Zero frameworks, zero build step: for a
+            site like this, the platform is enough.</li>
+          <li><strong>Vendor dependencies</strong> — Three.js and the variable fonts (via Fontsource
+            packages on npm) are served locally, so the site is fully self-contained.</li>
+          <li><strong>Write the shaders first</strong> — the hero sets the bar for everything else.</li>
+          <li><strong>Iterate at least three times</strong> — after "finishing", the agent loaded the
+            site in a headless Chromium (Playwright), screenshotted every section at desktop and
+            mobile widths, read the console, and fixed what the screenshots exposed: contrast
+            failures, spacing rhythm, dead zones, type that didn't sing. Three full passes minimum.</li>
+          <li><strong>Deploy</strong> — pushed to Netlify via the Netlify MCP integration; headers
+            and caching configured in <code>netlify.toml</code>.</li>
+        </ol>
+        <p>Variations that work just as well when you have the keys wired up: generate key art with
+        an image model (e.g. GPT Image) and animate it with video models (Kling et al. via
+        Higgsfield), or pull reference boards from Pinterest before art-directing. This build went
+        fully procedural instead — real-time graphics over baked assets.</p>
+      </section>
+
+      <section class="gsec" data-reveal>
+        <h2><span class="mono gsec__num">06</span>Do it yourself</h2>
+        <p>The short version of the prompt that produces sites like this:</p>
+        <blockquote class="gquote">
+          <p>“Build a website for <em>[business]</em> that demonstrates extreme design capability —
+          high-quality 3D, otherworldly animation, an exceptional palette, novel typography. Total
+          creative freedom. Do at least three fine-toothed iteration passes with screenshots before
+          calling it done. Deploy it and document how on a /guide route.”</p>
+        </blockquote>
+        <p>The two clauses that matter most are <strong>total creative freedom</strong> (a specific
+        art direction from the model beats a vague one from a committee) and the
+        <strong>mandatory iteration passes</strong> — the difference between a first draft and a
+        finished site is entirely in the passes.</p>
+      </section>
+
+      <footer class="guide__foot" data-reveal>
+        <p class="mono">DESIGNED · CODED · ITERATED · DEPLOYED BY CLAUDE — 2026</p>
+        <a class="btn btn--fill" href="/" data-magnetic data-cursor="HOME">Back to the site</a>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
